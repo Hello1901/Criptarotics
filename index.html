@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔐 Criptarotics</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #F3E2D4 0%, #C5B0CD 50%, #415E72 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #17313E;
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Color Palette Variables */
+        :root {
+            --primary-cream: #F3E2D4;
+            --primary-purple: #C5B0CD;
+            --primary-blue: #415E72;
+            --primary-dark: #17313E;
+            --shadow-light: rgba(23, 49, 62, 0.3);
+            --shadow-dark: rgba(23, 49, 62, 0.5);
+            --encode-color: #4CAF50;
+            --decode-color: #FF5722;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            transform: translateZ(0);
+        }
+
+        /* Header Section */
+        .header-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 30px;
+        }
+
+        .logo-section {
+            text-align: center;
+            flex: 1;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            background: linear-gradient(45deg, var(--primary-purple), var(--primary-blue), var(--primary-dark));
+            border-radius: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            position: relative;
+            font-size: 4rem;
+        }
+
+        .title {
+            font-size: 3rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-dark));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            position: relative;
+            top: 20px;
+        }
+
+        .toggle-container {
+            background: var(--primary-cream);
+            border: 3px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+        }
+
+        .toggle-label {
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 60px;
+            height: 30px;
+            background: var(--decode-color);
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .toggle-switch.encode {
+            background: var(--encode-color);
+        }
+
+        .toggle-slider {
+            position: absolute;
+            top: 3px;
+            left: 3px;
+            width: 24px;
+            height: 24px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+        }
+
+        .toggle-switch.encode .toggle-slider {
+            transform: translateX(30px);
+        }
+
+        /* Input Section */
+        .input-section {
+            background: var(--primary-cream);
+            border: 3px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .input-field {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px 20px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: var(--primary-cream);
+            color: var(--primary-dark);
+            transition: all 0.3s ease;
+            resize: vertical;
+            font-family: inherit;
+        }
+
+        .input-field:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 15px var(--shadow-light);
+            transform: scale(1.02);
+        }
+
+        /* Method Selection Sections */
+        .methods-container {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .method-section {
+            background: var(--primary-cream);
+            border: 3px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 20px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            transition: all 0.3s ease;
+        }
+
+        .method-section:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 40px var(--shadow-dark);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            padding: 10px 0;
+            border-bottom: 2px solid var(--primary-blue);
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .section-header:hover {
+            background: rgba(196, 176, 205, 0.2);
+            padding: 10px 15px;
+            border-radius: 10px;
+            margin: 0 -15px 15px;
+        }
+
+        .section-title {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+        }
+
+        .section-toggle {
+            font-size: 1.5rem;
+            color: var(--primary-blue);
+            transition: transform 0.3s ease;
+        }
+
+        .section-toggle.open {
+            transform: rotate(180deg);
+        }
+
+        .methods-list {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .methods-list.open {
+            display: grid;
+        }
+
+        .method-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 15px;
+            background: rgba(196, 176, 205, 0.1);
+            border: 2px solid transparent;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .method-item:hover {
+            background: rgba(196, 176, 205, 0.3);
+            border-color: var(--primary-blue);
+            transform: scale(1.02);
+        }
+
+        .method-checkbox {
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+            accent-color: var(--primary-blue);
+        }
+
+        .method-name {
+            font-weight: 600;
+            color: var(--primary-dark);
+            flex: 1;
+        }
+
+        .method-indicator {
+            font-size: 1.2rem;
+        }
+
+        /* Process Button */
+        .process-section {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .process-btn {
+            padding: 20px 40px;
+            border: none;
+            border-radius: 25px;
+            font-size: 1.3rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            background: linear-gradient(45deg, var(--primary-blue), var(--primary-dark));
+            color: var(--primary-cream);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            min-width: 200px;
+        }
+
+        .process-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px var(--shadow-dark);
+        }
+
+        .process-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        /* Result Section */
+        .result-section {
+            background: var(--primary-cream);
+            border: 3px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px var(--shadow-light);
+            min-height: 200px;
+        }
+
+        .result-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 700;
+            color: var(--primary-dark);
+            font-size: 1.1rem;
+        }
+
+        .result-field {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px 20px;
+            border: 2px solid var(--primary-blue);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            background: rgba(196, 176, 205, 0.1);
+            color: var(--primary-dark);
+            font-family: 'Courier New', monospace;
+            resize: vertical;
+        }
+
+        .result-field:focus {
+            outline: none;
+            border-color: var(--primary-dark);
+            box-shadow: 0 0 15px var(--shadow-light);
+        }
+
+        /* Footer */
+        .footer {
+            margin-top: 50px;
+            padding: 30px;
+            background: var(--primary-cream);
+            border-radius: 25px;
+            border: 3px solid var(--primary-blue);
+            box-shadow: 0 10px 30px var(--shadow-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .footer-left {
+            text-align: left;
+            flex: 1;
+            min-width: 200px;
+        }
+
+        .footer-left h2 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .copyright {
+            font-size: 0.9rem;
+            color: var(--primary-blue);
+            line-height: 1.6;
+        }
+
+        .footer-right {
+            text-align: right;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .warp-logo {
+            width: 80px;
+            height: 80px;
+            object-fit: contain;
+            background: transparent;
+            border-radius: 10px;
+        }
+
+        .countkit-section {
+            background: rgba(196, 176, 205, 0.2);
+            border: 2px solid var(--primary-blue);
+            border-radius: 25px;
+            padding: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .countkit-section:hover {
+            border-color: #ec5551;
+            transform: scale(1.02);
+            box-shadow: 0 5px 15px rgba(236, 85, 81, 0.3);
+        }
+
+        .countkit-branding {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: #ec5551;
+            text-align: center;
+            line-height: 1.4;
+            margin-bottom: 5px;
+        }
+
+        .countkit-warning {
+            font-size: 0.8rem;
+            color: #ec5551;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* Loading Animation */
+        .loading {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .loading::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--primary-blue), var(--primary-dark), transparent);
+            border-radius: 20px;
+            animation: loading 1.2s ease-in-out infinite;
+        }
+
+        @keyframes loading {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-section {
+                flex-direction: column;
+                align-items: center;
+                gap: 20px;
+            }
+            
+            .methods-list {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-left {
+                text-align: center;
+            }
+        }
+
+        /* Hidden class */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <div class="header-section">
+            <div class="mode-toggle">
+                <div class="toggle-container">
+                    <span class="toggle-label">DECODE</span>
+                    <div class="toggle-switch" id="modeToggle" onclick="toggleMode()">
+                        <div class="toggle-slider"></div>
+                    </div>
+                    <span class="toggle-label">ENCODE</span>
+                </div>
+            </div>
+
+            <div class="logo-section">
+                <div class="logo">
+                    🔐
+                </div>
+                <h1 class="title">Criptarotics</h1>
+                <p class="subtitle">Encryption & Decryption Platform</p>
+            </div>
+
+            <div style="width: 150px;"></div> <!-- Spacer for balance -->
+        </div>
+
+        <!-- Input Section -->
+        <div class="input-section">
+            <label class="input-label" id="inputLabel">Enter text to decode:</label>
+            <textarea class="input-field" id="inputText" placeholder="Enter your text here..."></textarea>
+        </div>
+
+        <!-- Methods Container -->
+        <div class="methods-container">
+            <!-- Encodings Section -->
+            <div class="method-section">
+                <div class="section-header" onclick="toggleSection('encodings')">
+                    <h2 class="section-title">🔤 20 Encodings (Reversible, No Secret Key)</h2>
+                    <span class="section-toggle" id="encodings-toggle">▼</span>
+                </div>
+                <div class="methods-list" id="encodings-list">
+                    <div class="method-item" onclick="selectMethod('base64')">
+                        <input type="checkbox" class="method-checkbox" id="base64">
+                        <span class="method-name">Base64</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base32')">
+                        <input type="checkbox" class="method-checkbox" id="base32">
+                        <span class="method-name">Base32</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base58')">
+                        <input type="checkbox" class="method-checkbox" id="base58">
+                        <span class="method-name">Base58</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base85')">
+                        <input type="checkbox" class="method-checkbox" id="base85">
+                        <span class="method-name">Base85 / Ascii85</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base62')">
+                        <input type="checkbox" class="method-checkbox" id="base62">
+                        <span class="method-name">Base62</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base36')">
+                        <input type="checkbox" class="method-checkbox" id="base36">
+                        <span class="method-name">Base36</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('hex')">
+                        <input type="checkbox" class="method-checkbox" id="hex">
+                        <span class="method-name">Hex / Hexadecimal</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('binary')">
+                        <input type="checkbox" class="method-checkbox" id="binary">
+                        <span class="method-name">Binary (ASCII binary)</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('octal')">
+                        <input type="checkbox" class="method-checkbox" id="octal">
+                        <span class="method-name">Octal Encoding</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('url')">
+                        <input type="checkbox" class="method-checkbox" id="url">
+                        <span class="method-name">URL / Percent Encoding</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('quoted_printable')">
+                        <input type="checkbox" class="method-checkbox" id="quoted_printable">
+                        <span class="method-name">Quoted-Printable</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('uuencode')">
+                        <input type="checkbox" class="method-checkbox" id="uuencode">
+                        <span class="method-name">UUencode</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('punycode')">
+                        <input type="checkbox" class="method-checkbox" id="punycode">
+                        <span class="method-name">Punycode</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('html_entities')">
+                        <input type="checkbox" class="method-checkbox" id="html_entities">
+                        <span class="method-name">HTML / XML Entity Encoding</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('utf8')">
+                        <input type="checkbox" class="method-checkbox" id="utf8">
+                        <span class="method-name">UTF-8</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('utf16')">
+                        <input type="checkbox" class="method-checkbox" id="utf16">
+                        <span class="method-name">UTF-16</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('morse')">
+                        <input type="checkbox" class="method-checkbox" id="morse">
+                        <span class="method-name">Morse Code</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('ascii')">
+                        <input type="checkbox" class="method-checkbox" id="ascii">
+                        <span class="method-name">ASCII</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('json_escape')">
+                        <input type="checkbox" class="method-checkbox" id="json_escape">
+                        <span class="method-name">JSON / YAML String Escaping</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('base91')">
+                        <input type="checkbox" class="method-checkbox" id="base91">
+                        <span class="method-name">Base91</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Ciphers Section -->
+            <div class="method-section">
+                <div class="section-header" onclick="toggleSection('ciphers')">
+                    <h2 class="section-title">🔐 20 Ciphers (With Secret Key or Algorithm Rule)</h2>
+                    <span class="section-toggle" id="ciphers-toggle">▼</span>
+                </div>
+                <div class="methods-list" id="ciphers-list">
+                    <div class="method-item" onclick="selectMethod('caesar')">
+                        <input type="checkbox" class="method-checkbox" id="caesar">
+                        <span class="method-name">Caesar Cipher (key = shift)</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('rot13')">
+                        <input type="checkbox" class="method-checkbox" id="rot13">
+                        <span class="method-name">ROT13 (fixed shift 13)</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('atbash')">
+                        <input type="checkbox" class="method-checkbox" id="atbash">
+                        <span class="method-name">Atbash (alphabet reversed)</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('vigenere')">
+                        <input type="checkbox" class="method-checkbox" id="vigenere">
+                        <span class="method-name">Vigenère Cipher (key = keyword)</span>
+                        <span class="method-indicator">🔸</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('playfair')">
+                        <input type="checkbox" class="method-checkbox" id="playfair">
+                        <span class="method-name">Playfair Cipher (key = keyword)</span>
+                        <span class="method-indicator">🔸</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('railfence')">
+                        <input type="checkbox" class="method-checkbox" id="railfence">
+                        <span class="method-name">Rail Fence Cipher (key = number of rails)</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('columnar')">
+                        <input type="checkbox" class="method-checkbox" id="columnar">
+                        <span class="method-name">Columnar Transposition (key = column order)</span>
+                        <span class="method-indicator">🔸</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('autokey')">
+                        <input type="checkbox" class="method-checkbox" id="autokey">
+                        <span class="method-name">Autokey Cipher (key = keyword)</span>
+                        <span class="method-indicator">🔸</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('aes')">
+                        <input type="checkbox" class="method-checkbox" id="aes">
+                        <span class="method-name">AES (key = 128/192/256-bit)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('aes_gcm')">
+                        <input type="checkbox" class="method-checkbox" id="aes_gcm">
+                        <span class="method-name">AES-GCM (key = AES key + nonce)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('aes_ctr')">
+                        <input type="checkbox" class="method-checkbox" id="aes_ctr">
+                        <span class="method-name">AES-CTR (key = AES key + nonce)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('chacha20')">
+                        <input type="checkbox" class="method-checkbox" id="chacha20">
+                        <span class="method-name">ChaCha20 (key = 256-bit + nonce)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('chacha20_poly1305')">
+                        <input type="checkbox" class="method-checkbox" id="chacha20_poly1305">
+                        <span class="method-name">ChaCha20-Poly1305 (key = 256-bit + nonce)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('twofish')">
+                        <input type="checkbox" class="method-checkbox" id="twofish">
+                        <span class="method-name">Twofish (key = 128–256-bit)</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('serpent')">
+                        <input type="checkbox" class="method-checkbox" id="serpent">
+                        <span class="method-name">Serpent (key = 128–256-bit)</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('blowfish')">
+                        <input type="checkbox" class="method-checkbox" id="blowfish">
+                        <span class="method-name">Blowfish (key = 32–448-bit)</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('rsa')">
+                        <input type="checkbox" class="method-checkbox" id="rsa">
+                        <span class="method-name">RSA (key = public/private pair)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('elgamal')">
+                        <input type="checkbox" class="method-checkbox" id="elgamal">
+                        <span class="method-name">ElGamal (key = public/private pair)</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('ecc')">
+                        <input type="checkbox" class="method-checkbox" id="ecc">
+                        <span class="method-name">ECC (Curve25519 etc., key = private/public pair)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('dh_ecdh')">
+                        <input type="checkbox" class="method-checkbox" id="dh_ecdh">
+                        <span class="method-name">Diffie–Hellman / ECDH (key = private/public)</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Hashes Section -->
+            <div class="method-section">
+                <div class="section-header" onclick="toggleSection('hashes')">
+                    <h2 class="section-title">🧮 20 Hashes / KDFs / MACs (One-Way or Authentication)</h2>
+                    <span class="section-toggle" id="hashes-toggle">▼</span>
+                </div>
+                <div class="methods-list" id="hashes-list">
+                    <div class="method-item" onclick="selectMethod('sha256')">
+                        <input type="checkbox" class="method-checkbox" id="sha256">
+                        <span class="method-name">SHA-256</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('sha384')">
+                        <input type="checkbox" class="method-checkbox" id="sha384">
+                        <span class="method-name">SHA-384</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('sha512')">
+                        <input type="checkbox" class="method-checkbox" id="sha512">
+                        <span class="method-name">SHA-512</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('sha3_256')">
+                        <input type="checkbox" class="method-checkbox" id="sha3_256">
+                        <span class="method-name">SHA3-256</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('blake2b')">
+                        <input type="checkbox" class="method-checkbox" id="blake2b">
+                        <span class="method-name">BLAKE2b</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('blake2s')">
+                        <input type="checkbox" class="method-checkbox" id="blake2s">
+                        <span class="method-name">BLAKE2s</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('blake3')">
+                        <input type="checkbox" class="method-checkbox" id="blake3">
+                        <span class="method-name">BLAKE3</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('argon2id')">
+                        <input type="checkbox" class="method-checkbox" id="argon2id">
+                        <span class="method-name">Argon2id</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('bcrypt')">
+                        <input type="checkbox" class="method-checkbox" id="bcrypt">
+                        <span class="method-name">bcrypt</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('scrypt')">
+                        <input type="checkbox" class="method-checkbox" id="scrypt">
+                        <span class="method-name">scrypt</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('pbkdf2')">
+                        <input type="checkbox" class="method-checkbox" id="pbkdf2">
+                        <span class="method-name">PBKDF2-HMAC-SHA256</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('hkdf')">
+                        <input type="checkbox" class="method-checkbox" id="hkdf">
+                        <span class="method-name">HKDF</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('hmac_sha256')">
+                        <input type="checkbox" class="method-checkbox" id="hmac_sha256">
+                        <span class="method-name">HMAC-SHA256</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('poly1305')">
+                        <input type="checkbox" class="method-checkbox" id="poly1305">
+                        <span class="method-name">Poly1305</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('siphash')">
+                        <input type="checkbox" class="method-checkbox" id="siphash">
+                        <span class="method-name">SipHash</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('whirlpool')">
+                        <input type="checkbox" class="method-checkbox" id="whirlpool">
+                        <span class="method-name">Whirlpool</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('ripemd160')">
+                        <input type="checkbox" class="method-checkbox" id="ripemd160">
+                        <span class="method-name">RIPEMD-160</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('skein')">
+                        <input type="checkbox" class="method-checkbox" id="skein">
+                        <span class="method-name">Skein</span>
+                        <span class="method-indicator">🟡</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('crc32')">
+                        <input type="checkbox" class="method-checkbox" id="crc32">
+                        <span class="method-name">CRC32</span>
+                        <span class="method-indicator">🔹</span>
+                    </div>
+                    <div class="method-item" onclick="selectMethod('hmac_blake2')">
+                        <input type="checkbox" class="method-checkbox" id="hmac_blake2">
+                        <span class="method-name">HMAC-BLAKE2</span>
+                        <span class="method-indicator">🟢</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Process Button -->
+        <div class="process-section">
+            <button class="process-btn" id="processBtn" onclick="processText()" disabled>
+                <span id="processText">Select a method first</span>
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div class="result-section">
+            <label class="result-label" id="resultLabel">Result will appear here:</label>
+            <textarea class="result-field" id="resultText" readonly placeholder="Your result will appear here..."></textarea>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-left">
+                <h2>MADE BY: DOMINIK</h2>
+                <div class="copyright">
+                    © 2024 Criptarotics All rights reserved.<br>
+                    This software is protected by copyright law. Unauthorized reproduction,<br>
+                    distribution, or modification is strictly prohibited.<br>
+                    <strong>Licensed exclusively to the original user.</strong>
+                </div>
+            </div>
+            <div class="footer-right">
+                <img src="assets/WARP HERE.jpg" alt="WARP" class="warp-logo">
+                <div class="countkit-section">
+                    <div class="countkit-branding">Powered by CountKit2</div>
+                    <div class="countkit-warning">Do not use CountKit2 for any personal use.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="cryptography.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
